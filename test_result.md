@@ -101,3 +101,113 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Test the portfolio website backend API endpoints including contact form API, validation, rate limiting, GET contact endpoint, MongoDB persistence, and health check endpoints"
+
+backend:
+  - task: "Contact Form POST API Endpoint"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ POST /api/contact endpoint working correctly. Successfully accepts valid contact form data (name, email, subject, message) and returns proper response with message ID. Tested with realistic data: John Smith contact submission."
+
+  - task: "Contact Form Input Validation"
+    implemented: true
+    working: true
+    file: "/app/backend/models/contact.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ Input validation working correctly. Properly rejects invalid data: missing email (422), invalid email format (422), empty name (422), message too short (422), and invalid characters in name (422). All validation errors return appropriate HTTP status codes."
+
+  - task: "Rate Limiting Implementation"
+    implemented: true
+    working: false
+    file: "/app/backend/server.py"
+    stuck_count: 1
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+        - working: false
+          agent: "testing"
+          comment: "❌ Rate limiting not working as expected. Tested with 10 rapid requests from same session - all succeeded without any 429 responses. Issue likely related to IP detection in containerized environment or rate limiting logic. Core functionality works but rate limiting protection is not effective."
+
+  - task: "GET Contact Messages API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ GET /api/contact endpoint working correctly. Successfully retrieves contact messages with proper response format including success flag, messages array, and total count. Message structure contains all required fields: id, name, email, subject, message, created_at."
+
+  - task: "MongoDB Data Persistence"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ MongoDB persistence working correctly. Contact messages are properly saved to database and can be retrieved. Verified by creating test message and confirming it appears in GET /api/contact response with correct ID and data."
+
+  - task: "Health Check Endpoints"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ Health check endpoints working correctly. Root endpoint GET /api/ returns proper message 'Roger Johnsrud Portfolio API'. Status endpoints POST /api/status and GET /api/status both working - can create and retrieve status checks with proper ID generation."
+
+frontend:
+  - task: "Frontend Integration Testing"
+    implemented: false
+    working: "NA"
+    file: "N/A"
+    stuck_count: 0
+    priority: "low"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+          agent: "testing"
+          comment: "Frontend testing not performed as per testing agent instructions - only backend testing was conducted."
+
+metadata:
+  created_by: "testing_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Contact Form POST API Endpoint"
+    - "Contact Form Input Validation"
+    - "GET Contact Messages API"
+    - "MongoDB Data Persistence"
+    - "Health Check Endpoints"
+  stuck_tasks:
+    - "Rate Limiting Implementation"
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "testing"
+      message: "Completed comprehensive backend API testing. 5 out of 6 backend tasks are working correctly. Rate limiting has implementation issue but core contact form functionality is fully operational. All critical endpoints (contact form submission, data retrieval, validation, persistence) are working as expected per contracts.md specifications."
