@@ -182,8 +182,10 @@ const Contact = () => {
                         onChange={handleChange}
                         placeholder="Your Name"
                         required
-                        className="w-full"
+                        className={`w-full ${errors.name ? 'border-red-500 focus:border-red-500' : ''}`}
+                        disabled={isLoading}
                       />
+                      {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
                     </div>
                     <div>
                       <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
@@ -197,14 +199,19 @@ const Contact = () => {
                         onChange={handleChange}
                         placeholder="your@email.com"
                         required
-                        className="w-full"
+                        className={`w-full ${errors.email ? 'border-red-500 focus:border-red-500' : ''}`}
+                        disabled={isLoading}
                       />
+                      {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
                     </div>
                   </div>
 
                   <div>
                     <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
                       Subject
+                      <span className="text-gray-400 text-xs ml-2">
+                        ({formData.subject.length}/200)
+                      </span>
                     </label>
                     <Input
                       id="subject"
@@ -214,13 +221,19 @@ const Contact = () => {
                       onChange={handleChange}
                       placeholder="HlyGrail Licensing Inquiry"
                       required
-                      className="w-full"
+                      className={`w-full ${errors.subject ? 'border-red-500 focus:border-red-500' : ''}`}
+                      disabled={isLoading}
+                      maxLength={200}
                     />
+                    {errors.subject && <p className="text-red-500 text-sm mt-1">{errors.subject}</p>}
                   </div>
 
                   <div>
                     <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
                       Message
+                      <span className="text-gray-400 text-xs ml-2">
+                        ({formData.message.length}/2000)
+                      </span>
                     </label>
                     <Textarea
                       id="message"
@@ -230,16 +243,27 @@ const Contact = () => {
                       placeholder="Tell me about your project or inquiry..."
                       required
                       rows={5}
-                      className="w-full"
+                      className={`w-full ${errors.message ? 'border-red-500 focus:border-red-500' : ''}`}
+                      disabled={isLoading}
+                      maxLength={2000}
                     />
+                    {errors.message && <p className="text-red-500 text-sm mt-1">{errors.message}</p>}
                   </div>
 
                   <Button 
                     type="submit" 
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3"
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 disabled:opacity-50"
                     size="lg"
+                    disabled={isLoading}
                   >
-                    Send Message
+                    {isLoading ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                        Sending...
+                      </>
+                    ) : (
+                      'Send Message'
+                    )}
                   </Button>
                 </form>
               </CardContent>
